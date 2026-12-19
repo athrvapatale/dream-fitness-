@@ -1,0 +1,118 @@
+
+import { useState } from 'react';
+
+function Admin() {
+  const [loggedIn, setLoggedIn] = useState(false);
+  const [username, setUsername] = useState('');
+  const [password, setPassword] = useState('');
+  const [gymName, setGymName] = useState('DREAM FITNESS');
+  const [phone, setPhone] = useState('');
+  const [address, setAddress] = useState('');
+
+  const login = () => {
+    if (username === 'admin' && password === '12345') {
+      setLoggedIn(true);
+    } else {
+      alert('Wrong Username or Password!');
+    }
+  };
+
+  const saveDetails = () => {
+    localStorage.setItem('gymName', gymName);
+    localStorage.setItem('gymPhone', phone);
+    localStorage.setItem('gymAddress', address);
+    alert('Details Saved Successfully!');
+  };
+
+  if (!loggedIn) {
+    return (
+      <div style={{
+        background: '#111',
+        color: 'white',
+        minHeight: '100vh',
+        display: 'flex',
+        justifyContent: 'center',
+        alignItems: 'center',
+        fontFamily: 'Arial'
+      }}>
+        <div style={{
+          background: '#222',
+          padding: '35px',
+          borderRadius: '15px',
+          width: '300px',
+          textAlign: 'center'
+        }}>
+          <h1 style={{color: 'red'}}>DREAM FITNESS</h1>
+          <h2>Admin Login</h2>
+
+          <input
+            placeholder="Username"
+            value={username}
+            onChange={(e) => setUsername(e.target.value)}
+          />
+
+          <br /><br />
+
+          <input
+            type="password"
+            placeholder="Password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+          />
+
+          <br /><br />
+
+          <button onClick={login}>
+            LOGIN
+          </button>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div style={{
+      background: '#111',
+      color: 'white',
+      minHeight: '100vh',
+      padding: '30px',
+      fontFamily: 'Arial'
+    }}>
+      <h1 style={{color: 'red'}}>DREAM FITNESS ADMIN</h1>
+      <h2>Gym Settings</h2>
+
+      <input
+        value={gymName}
+        onChange={(e) => setGymName(e.target.value)}
+        placeholder="Gym Name"
+      />
+      <br /><br />
+
+      <input
+        value={phone}
+        onChange={(e) => setPhone(e.target.value)}
+        placeholder="Phone Number"
+      />
+      <br /><br />
+
+      <input
+        value={address}
+        onChange={(e) => setAddress(e.target.value)}
+        placeholder="Gym Address"
+      />
+      <br /><br />
+
+      <button onClick={saveDetails}>
+        Save Changes
+      </button>
+
+      <br /><br />
+
+      <button onClick={() => setLoggedIn(false)}>
+        Logout
+      </button>
+    </div>
+  );
+}
+
+export default Admin;
